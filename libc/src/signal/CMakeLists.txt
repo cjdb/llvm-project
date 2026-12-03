@@ -94,6 +94,13 @@ add_entrypoint_object(
 )
 
 add_entrypoint_object(
+  pthread_sigqueue
+  ALIAS
+  DEPENDS
+    .${LIBC_TARGET_OS}.pthread_sigqueue
+)
+
+add_entrypoint_object(
   sigemptyset
   ALIAS
   DEPENDS

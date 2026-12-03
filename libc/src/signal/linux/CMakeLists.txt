@@ -216,6 +216,30 @@ add_entrypoint_object(
 )
 
 add_entrypoint_object(
+  pthread_sigqueue
+  SRCS
+    pthread_sigqueue.cpp
+  HDRS
+    ../pthread_sigqueue.h
+  DEPENDS
+    libc.hdr.errno_macros
+    libc.hdr.signal_macros
+    libc.hdr.stdint_proxy
+    libc.hdr.types.pid_t
+    libc.hdr.types.pthread_t
+    libc.hdr.types.siginfo_t
+    libc.hdr.types.union_sigval
+    libc.src.__support.CPP.atomic
+    libc.src.__support.OSUtil.linux.syscall_wrappers.getpid
+    libc.src.__support.OSUtil.linux.syscall_wrappers.getuid
+    libc.src.__support.OSUtil.linux.syscall_wrappers.rt_tgsigqueueinfo
+    libc.src.__support.error_or
+    libc.src.__support.macros.null_check
+    libc.src.__support.threads.thread
+    libc.src.__support.threads.thread_attributes
+)
+
+add_entrypoint_object(
   sigemptyset
   SRCS
     sigemptyset.cpp
